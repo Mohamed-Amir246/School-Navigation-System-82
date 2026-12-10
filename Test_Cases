@@ -1,0 +1,78 @@
+================================================================================
+CS212 - Data Structures | Final Project Test Cases
+Project Title: Campus Navigation Explorer
+Group Number: 82 | Practical Section: 7204 (Group G1)
+Compiler: GCC (g++ main.cpp -o campus)
+================================================================================
+
+[T01] Normal - BST Inorder & Preorder Directory Display
+- Inputs: Menu 8 -> Menu 9 -> Menu 0
+- Expected Result: Option 8 prints all 5 buildings sorted ascending by ID (10, 20, 25, 30, 40) with their outgoing roads; Option 9 prints Preorder starting with root [20] SS.
+- Actual Result: Option 8 printed 10, 20, 25, 30, 40 in ascending order with Total Locations: 5; Option 9 printed [20] SS | [10] Main Gate | [30] Central Library | [25] PH | [40] MC.
+- Outcome: PASS
+
+[T02] Normal - Selection Sort on Building Adjacency List
+- Inputs: Menu 7 -> ID: 10 -> Menu 8 -> Menu 0
+- Expected Result: Building 10 (Main Gate) outgoing roads reorder from unsorted (30 -> 20) to ascending (20 -> 30).
+- Actual Result: Printed "Sorted Roads for Main Gate: 20 -> 30" and persisted when displaying directory in Option 8.
+- Outcome: PASS
+
+[T03] Normal - Depth-First Search (DFS) on Cyclic Map
+- Inputs: Menu 10 -> Start ID: 10 -> Menu 0
+- Expected Result: Visits all 5 reachable buildings once using manual Stack without looping endlessly on cycle 10 -> 30 -> 10.
+- Actual Result: Printed "DFS Path (Initial Stack Size: 1): [10 Main Gate] [20 SS] [25 PH] [40 MC] [30 Central Library]" | Total Visited: 5 | Remaining Stack Size: 0.
+- Outcome: PASS
+
+[T04] Normal - Breadth-First Search (BFS) Level-by-Level Exploration
+- Inputs: Menu 11 -> Start ID: 10 -> Menu 0
+- Expected Result: Visits 1-hop neighbors (30, 20) before 2-hop neighbors (40, 25) using manual FIFO Queue.
+- Actual Result: Printed "BFS Path (Initial Queue Size: 1): [10 Main Gate] [30 Central Library] [20 SS] [40 MC] [25 PH]" | Total Visited: 5 | Remaining Queue Size: 0.
+- Outcome: PASS
+
+[T05] Integration - Delete Two-Child BST Root & Synchronize Roads
+- Inputs: Menu 4 -> Delete ID: 20 -> Menu 8 -> Menu 9 -> Menu 0
+- Expected Result: Deletes root 20 (SS), promotes inorder successor 25 (PH) to root, and removes incoming road 20 from Building 10's linked list.
+- Actual Result: Preorder root became [25] PH; Building 10 roads updated from "30 -> 20" to "30"; Total Locations: 4.
+- Outcome: PASS
+
+[T06] Normal - Add Multi-Word Location & Connect Road
+- Inputs: Menu 1 -> ID: 50 -> Name: IT Lab -> Menu 5 -> From: 40 -> To: 50 -> Menu 2 -> ID: 50 -> Menu 0
+- Expected Result: Inserts [50] IT Lab into BST, adds road 40 -> 50, and retrieves building via search.
+- Actual Result: Location added; road 40 -> 50 created; Option 2 displayed "[50] IT Lab | Roads: No connected roads".
+- Outcome: PASS
+
+[T07] Normal - Update Location Name & Remove One-Way Road
+- Inputs: Menu 3 -> ID: 20 -> New Name: Smart Hall -> Menu 6 -> From: 10 -> To: 20 -> Menu 2 -> ID: 10 -> Menu 0
+- Expected Result: Renames ID 20 to Smart Hall and removes road 10 -> 20 while keeping 10 -> 30.
+- Actual Result: Name updated; road removed; Building 10 search showed "Roads: 30".
+- Outcome: PASS
+
+[T08] Edge Case - Empty Tree Handling
+- Inputs: Delete all 5 starter IDs (10, 20, 25, 30, 40) -> Menu 8 -> Menu 9 -> Menu 2 -> ID: 10 -> Menu 10 -> ID: 10 -> Menu 4 -> Menu 0
+- Expected Result: All display, search, traversal, and delete operations handle root == NULL gracefully without crashing.
+- Actual Result: Printed "Campus map is empty!" for Options 4, 8, 9; "Location not found." for Option 2; "Start location ID not found!" for Option 10.
+- Outcome: PASS
+
+[T09] Edge Case - Invalid Input, Duplicates & Self-Loop Prevention
+- Inputs: Choice: abc -> Choice: 99 -> Menu 1 -> ID: 20 -> Menu 5 -> From: 10 -> To: 10 -> Menu 5 -> From: 10 -> To: 30 -> Menu 0
+- Expected Result: Recovers from non-numeric text, rejects out-of-range choices, blocks duplicate IDs, self-loops, and duplicate roads.
+- Actual Result: Cleared cin fail state and printed "Invalid input!", "Invalid choice!", "Error: Location ID already exists!", "Cannot connect a location to itself!", and "Error: Road already exists!".
+- Outcome: PASS
+
+[T10] Edge Case - Nonexistent Building IDs
+- Inputs: Menu 5 -> From: 10 -> To: 99 -> Menu 3 -> ID: 88 -> Menu 4 -> ID: 77 -> Menu 10 -> ID: 66 -> Menu 11 -> ID: 66 -> Menu 0
+- Expected Result: All operations validate building existence before dereferencing pointers.
+- Actual Result: Printed "Error: One or both locations do not exist!", "Location not found.", and "Start location ID not found!".
+- Outcome: PASS
+
+[T11] Edge Case - Sink Node Traversal (No Outgoing Roads)
+- Inputs: Menu 10 -> Start ID: 40 -> Menu 11 -> Start ID: 40 -> Menu 0
+- Expected Result: Since Building 40 (MC) has no outgoing roads, both DFS and BFS visit only Building 40.
+- Actual Result: Both DFS and BFS printed "[40 MC]" with Total Visited: 1.
+- Outcome: PASS
+
+[T12] Edge Case - Stack & Queue Overflow / Underflow Boundaries
+- Inputs: Unit boundary check calling pop()/dequeue() on empty structures and push()/enqueue() beyond MAX_SIZE (100)
+- Expected Result: Prevents array out-of-bounds access and prints boundary messages.
+- Actual Result: Printed "Stack is empty!", "Queue is empty!", "Stack is full!", and "Queue is full!" properly.
+- Outcome: PASS
